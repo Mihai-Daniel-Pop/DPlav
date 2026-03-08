@@ -1,0 +1,18 @@
+Log: Deposited 200.9 into EUR124
+Log: Deposited 400.0 into RON1234
+Log: Deposited 100.0 into RON126
+Log: Requested account typeEUR
+Log: Requested account typeRON
+Log: Requested account typeRON
+Log: Deposited 700.0 into EUR128
+Log: Requested account typeEUR
+Log: Deposited 400.0 into RON126
+Log: Requested account typeRON
+Log: Amount subtracted: 67.0
+Log: Requested account typeRON
+Log: Amount subtracted: 40.0
+Log: Deposited 40.0 into RON126
+Log: Requested transferRON
+Log: Requested account typeEUR
+Log: Requested account typeRON
+Log: Requested account typeRON
