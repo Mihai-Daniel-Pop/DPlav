@@ -3,34 +3,25 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 public class Logger {
-    // Private static instance of the logger
-    private static Logger instance;
-    private final String filename = "log.txt";
+    private static Logger instaance;
+    private final String nameoffile = "log.txt";
 
-    // Private constructor to prevent external instantiation
-    private Logger() {
-        // Initialization code, if any
-    }
+    private Logger() {}
 
-    // Static method to provide access to the instance
-    public static Logger getInstance() {
-        if (instance == null) {
-            instance = new Logger();
+    //sync the code
+    public static synchronized Logger getInstance() {
+        if (instaance == null) {
+            instaance = new Logger();
         }
-
-        return instance;
+        return instaance;
     }
 
-    // Logging method
+    // writing to file
     public void log(String message) {
-        try {
-            FileWriter writeour = new FileWriter(filename, true);
-            writeour.write("Log: " + message + "\n");
-            writeour.close();
-        }
-        catch (IOException e) {
-            System.out.println("whoops error lol.");
-            e.printStackTrace();
+        try (FileWriter writer = new FileWriter(nameoffile, true)) {
+            writer.write(" now logged: " + message + "\n");
+        } catch (IOException e) {
+            System.err.println("Loggind did not work: " + e.getMessage());
         }
     }
 }

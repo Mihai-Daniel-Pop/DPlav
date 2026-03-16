@@ -1,52 +1,31 @@
 package ro.uvt.fi.dp;
 
 public class Test {
-
 	public static void main(String[] args) {
-		/**
-		 * Create BCR bank with 2 clients
-		 */
+		System.out.println("teste demo");
+
 		Bank bcr = new Bank("BCR Bank");
-		// Client Ionescu has an EUR and a RON account
-		Client cl1 = new Client("Ionescu Ion", "Timisoara", Account.TYPE.EUR, "EUR124", 200.9);
+
+		//REVAMEPED TO USE BUILDER aand some tests
+		Client cl1 = new Client.Builder()
+				.setName("Ionescu Ion")
+				.setAddress("Timisoara")
+				.addAccount(Account.TYPE.EUR, "EUR124", 200.9)
+				.addAccount(Account.TYPE.RON, "RON1234", 400.0)
+				.build();
 		bcr.addClient(cl1);
-		cl1.addAccount(Account.TYPE.RON, "RON1234", 400);
-		// Client Marinescu has a RON account
-		Client cl2 = new Client("Marinescu Marin", "Timisoara", Account.TYPE.RON, "RON126", 100);
+
+		Client cl2 = new Client.Builder()
+				.setName("Marinescu Marin")
+				.setAddress("Timisoara")
+				.addAccount(Account.TYPE.RON, "RON126", 100.0)
+				.build();
 		bcr.addClient(cl2);
+
+		//TRYING TO TEST
+		cl2.getAccount("RON126").depose(400);
+
 		System.out.println(bcr);
-
-		/**
-		 * Create bank CEC with one client
-		 */
-		Bank cec = new Bank("CEC Bank");
-		Client clientCEC = new Client("Vasilescu Vasile", "Brasov", Account.TYPE.EUR, "EUR128", 700);
-		cec.addClient(clientCEC);
-		System.out.println(cec);
-
-		/**
-		 * Perform operations on client accounts
-		 */
-		// depose in account RON126 of client Marinescu
-		Client cl = bcr.getClient("Marinescu Marin");
-		if (cl != null) {
-			cl.getAccount("RON126").depose(400);
-			System.out.println(cl);
-		}
-
-		// retrieve from account RON126 of Marinescu client
-		if (cl != null) {
-			cl.getAccount("RON126").retrieve(67);
-			System.out.println(cl);
-		}
-
-		// transfer between accounts RON126 and RON1234
-		Account a1 = cl.getAccount("RON126");
-		Account a2 = bcr.getClient("Ionescu Ion").getAccount("RON1234");
-		a1.transfer(a2, 40);
-		System.out.println(bcr);
-
+		System.out.println("\n demo may have worked cheked the log file! ---");
 	}
-	
-
 }

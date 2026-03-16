@@ -16,3 +16,61 @@ Log: Requested transferRON
 Log: Requested account typeEUR
 Log: Requested account typeRON
 Log: Requested account typeRON
+2026-03-16T11:42:16.560276 now logged: Deposited 200.9 into EUR124
+2026-03-16T11:42:16.569807300 now logged: Deposited 400.0 into RON1234
+2026-03-16T11:42:16.572808400 now logged: Deposited 100.0 into RON126
+2026-03-16T11:42:16.574812500 now logged: Requested account typeEUR
+2026-03-16T11:42:16.579330400 now logged: Requested account typeRON
+2026-03-16T11:42:16.583330100 now logged: Requested account typeRON
+2026-03-16T11:42:16.585332400 now logged: Deposited 700.0 into EUR128
+2026-03-16T11:42:16.587845 now logged: Requested account typeEUR
+2026-03-16T11:42:16.590864400 now logged: Deposited 400.0 into RON126
+2026-03-16T11:42:16.592865700 now logged: Requested account typeRON
+2026-03-16T11:42:16.596865900 now logged: Amount subtracted: 67.0
+2026-03-16T11:42:16.598866200 now logged: Requested account typeRON
+2026-03-16T11:42:16.601922100 now logged: Amount subtracted: 40.0
+2026-03-16T11:42:16.603927300 now logged: Deposited 40.0 into RON126
+2026-03-16T11:42:16.605921600 now logged: Requested transferRON
+2026-03-16T11:42:16.607923800 now logged: Requested account typeEUR
+2026-03-16T11:42:16.610440500 now logged: Requested account typeRON
+2026-03-16T11:42:16.612441400 now logged: Requested account typeRON
+ now logged: Deposited 200.9 into EUR124
+ now logged: Deposited 400.0 into RON1234
+ now logged: Deposited 100.0 into RON126
+ now logged: Requested account typeEUR
+ now logged: Requested account typeRON
+ now logged: Requested account typeRON
+ now logged: Deposited 700.0 into EUR128
+ now logged: Requested account typeEUR
+ now logged: Deposited 400.0 into RON126
+ now logged: Requested account typeRON
+ now logged: Amount subtracted: 67.0
+ now logged: Requested account typeRON
+ now logged: Amount subtracted: 40.0
+ now logged: Deposited 40.0 into RON126
+ now logged: Requested transferRON
+ now logged: Requested account typeEUR
+ now logged: Requested account typeRON
+ now logged: Requested account typeRON
+ now logged: Deposited 200.9 into EUR124
+ now logged: Deposited 400.0 into RON1234
+ now logged: Deposited 100.0 into RON126
+ now logged: Deposited 400.0 into RON126
+ now logged: Requested account typeEUR
+ now logged: Requested account typeRON
+ now logged: Requested account typeRON
+ now logged: Deposited 200.9 into EUR124
+ now logged: Deposited 400.0 into RON1234
+ now logged: Deposited 100.0 into RON126
+ now logged: Deposited 400.0 into RON126
+ now logged: Requested account typeEUR
+ now logged: Requested account typeRON
+ now logged: Requested account typeRON
+ now logged: Deposited 200.9 into EUR124
+ now logged: Deposited 400.0 into RON1234
+ now logged: Deposited 100.0 into RON126
+ now logged: Deposited 400.0 into RON126
+ now logged: Requested account typeEUR
+ now logged: Requested account typeRON
+ now logged: Requested account typeRON
+pause

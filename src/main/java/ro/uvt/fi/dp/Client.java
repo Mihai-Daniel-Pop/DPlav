@@ -2,8 +2,6 @@ package ro.uvt.fi.dp;
 
 import java.util.Arrays;
 
-import ro.uvt.fi.dp.Account.TYPE;
-
 public class Client {
 	public static final int MAX_ACCOUNTS_NO = 5;
 
@@ -12,16 +10,36 @@ public class Client {
 	private Account accounts[];
 	private int accountsNo = 0;
 
-	public Client(String nume, String adresa, TYPE tip, String numarCont, double suma) {
-		this.name = nume;
-		this.address = adresa;
-		accounts = new Account[MAX_ACCOUNTS_NO];
-		addAccount(tip, numarCont, suma);
+	// we force using builder
+	private Client() {
+		this.accounts = new Account[MAX_ACCOUNTS_NO];
 	}
 
-	public void addAccount(TYPE type, String numarCont, double suma) {
-		if (MAX_ACCOUNTS_NO > accountsNo)
-			accounts[accountsNo++] = new Account(numarCont, suma, type);
+	// implementing said builder
+	public static class Builder {
+		private final Client client = new Client();
+
+		public Builder setName(String name) {
+			client.name = name;
+			return this;
+		}
+
+		public Builder setAddress(String address) {
+			client.address = address;
+			return this;
+		}
+
+		public Builder addAccount(Account.TYPE type, String accountCode, double amount) {
+			if (client.accountsNo < MAX_ACCOUNTS_NO) {
+				client.accounts[client.accountsNo++] = factoryaccounts.createAccount(type, accountCode, amount);
+			}
+			return this;
+		}
+
+		public Client build() {
+			if (client.name == null) throw new IllegalStateException("We need the client name ");
+			return client;
+		}
 	}
 
 	public Account getAccount(String accountCode) {
@@ -35,7 +53,7 @@ public class Client {
 
 	@Override
 	public String toString() {
-		return "\n\tClient [name=" + name + ", address=" + address + ", acounts=" + Arrays.toString(accounts) + "]";
+		return "\n\tClient [name=" + name + ", address=" + address + ", accounts=" + Arrays.toString(accounts) + "]";
 	}
 
 	public String getName() {

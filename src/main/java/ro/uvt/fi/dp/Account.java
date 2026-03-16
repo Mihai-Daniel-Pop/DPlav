@@ -6,7 +6,7 @@ public class Account implements Operations, Transfer {
 		EUR, RON
 	};
 
-	String accountCode = null; //IBAN
+	String accountCode = null;
 	double amount = 0;
 	Account.TYPE type = Account.TYPE.RON;
 
@@ -16,16 +16,17 @@ public class Account implements Operations, Transfer {
 		depose(amount);
 	}
 
+	//i wonder if the actual operations shouldnt be in a differnt class t
 	@Override
 	public double getTotalAmount() {
-		Logger.getInstance().log("Requested total amount: " + getTotalAmount());
-		return amount + amount * getInterest();
-
+		Logger.getInstance().log("requested how much, total amount: " + this.amount);
+		return amount + (amount * getInterest());
 	}
 
+	//really well name, shouldn't have deduced what this does
 	@Override
 	public void depose(double amount) {
-		Logger.getInstance().log("Deposited " + amount + " into " + accountCode);
+		Logger.getInstance().log("Deposited " + amount + " of money into " + accountCode);
 		this.amount += amount;
 	}
 
@@ -38,10 +39,10 @@ public class Account implements Operations, Transfer {
 	@Override
 	public String toString() {
 		if (Account.TYPE.RON == this.type)
-		{Logger.getInstance().log("Requested account type" + this.type);
+		{Logger.getInstance().log("Requested type of account" + this.type);
 			return "Account RON: code=" + accountCode + ", amount=" + amount;}
 		else
-		{Logger.getInstance().log("Requested account type" + this.type);
+		{Logger.getInstance().log("Requested type of account" + this.type);
 			return "Account EUR: code=" + accountCode + ", amount=" + amount;}
 	}
 
@@ -62,6 +63,7 @@ public class Account implements Operations, Transfer {
 		}
 	}
 
+	//the transfer function
 	@Override
 	public void transfer(Account c, double s) {
 		if (Account.TYPE.RON == this.type) {
